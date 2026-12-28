@@ -16,7 +16,7 @@
 # its rust-version. The Linux release binaries are built in the same builder
 # image and checked on the same runtime image: release-build.yml reads both
 # FROM lines, so keep their form.
-FROM rust:1-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb798f71d878833fea AS builder
+FROM rust:1-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d AS builder
 WORKDIR /usr/src/space
 COPY Cargo.toml Cargo.lock ./
 COPY crates/ ./crates/
@@ -24,7 +24,7 @@ RUN cargo build --release --locked -p spacectl
 
 # The same Debian release as the builder, so the binary finds the glibc it
 # was linked against.
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 # spacectl makes no TLS connections, so the image needs no CA certificates.
 RUN useradd --system --uid 10001 --user-group --home-dir /data --create-home --shell /usr/sbin/nologin space
 COPY --from=builder /usr/src/space/target/release/spacectl /usr/local/bin/spacectl
